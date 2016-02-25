@@ -1,4 +1,4 @@
 Welcome to the scrumonline wiki!
 
-[[Deployment|Deployment]]
-[[Poker Tutorial|PokerTutorial]]
+* [[Deployment|Deployment]]
+* [[Poker Tutorial|PokerTutorial]]
