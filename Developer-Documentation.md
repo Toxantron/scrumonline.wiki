@@ -1,13 +1,13 @@
 # REST API
 Scrumonline offers a JSON REST API for developers of apps or to extend the project. The API is available at /api.php and requires two default query parameters - the controller and the method. So the standard query URL might look like this:
 _/api.php?c=poll&m=list_. All methods return a response object in the following form:
-``js
+````js
 {
   success: bool,
   result: object,
   error: string
 }
-``
+````
 
 ## SessionController
 The SessionController is responsible for the session life cycle - big suprise. It creates sessions, provides the list of active sessions and adds and removes members from it.
