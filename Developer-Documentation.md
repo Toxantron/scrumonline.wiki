@@ -10,26 +10,27 @@ On the client side the app can be extended with plugins for ticketing systems. A
 ## JS model
 The plugins JS model must be an object with some standard attributes and functions. It must be added to the source array of the scrum global. The following properties and methods are mandatory, the rest is up to you. You have access to your object within the template by binding to __current.<property>__ like in any other angular application. The same applies for modules. Once you fetched the topic from the ticketing system, you must call __scrum.pc.startPoll(topic)__.
 ````js
-    scrum.sources.push({
-      /* Standard members for each plugin */
-      name: "Redmine",
-      position: 2,     
-      view: "templates/redmine_source.html",
-      feedback: false,  // Flag that the plugin wants feedback when the poll was completed
-      // Feedback call for completed poll
-      completed: function(result) {
-  	var value = result;
-        this.feedback = true;
-      }
+scrum.sources.push({
+  /* Standard members for each plugin */
+  name: "Redmine",
+  position: 2,     
+  view: "templates/redmine_source.html",
+  feedback: false,  // Flag that the plugin wants feedback when the poll was completed
+  // Feedback call for completed poll
+  completed: function(result) {
+    var value = result;
+    this.feedback = true;
+  }
 
-      /* Plugin specific code */
-      // Load issue from ticketing system
-      loadIssue: function() {
-        this.feedback = false;
-        /* Some ticketing code */
-  	scrum.$http.get(url).then(function(response) {
-          var story = response.story;
-  	  scrum.pc.startPoll(story.topic);
-  	});
-      },  
+  /* Plugin specific code */
+  // Load issue from ticketing system
+  loadIssue: function() {
+    this.feedback = false;
+    /* Some ticketing code */
+    scrum.$http.get(url).then(function(response) {
+      var story = response.story;
+      scrum.pc.startPoll(story.topic);
     });
+  },  
+});
+````
