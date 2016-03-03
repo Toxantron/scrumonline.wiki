@@ -12,20 +12,20 @@ The plugins JS model must be an object with some standard attributes and functio
 ````js
 scrum.sources.push({
   /* Standard members for each plugin */
-  name: "Redmine",
+  name: "<ticketing>",
   position: 2,     
-  view: "templates/redmine_source.html",
+  view: "templates/<ticketing>_source.html",
   feedback: false,  // Flag that the plugin wants feedback when the poll was completed
   // Feedback call for completed poll
   completed: function(result) {
     var value = result;
-    this.feedback = true;
+    this.feedback = false;
   }
 
   /* Plugin specific code */
   // Load issue from ticketing system
   loadIssue: function() {
-    this.feedback = false;
+    this.feedback = true;
     /* Some ticketing code */
     scrum.$http.get(url).then(function(response) {
       var story = response.story;
@@ -33,4 +33,25 @@ scrum.sources.push({
     });
   },  
 });
+````
+
+## HTML Template
+Each plugin can define its UI with a partial HTML snippet that is loaded with ngInclude when the tab is selected. The __current__ object points to your JS model. It might look like this:
+````html
+<div class="alert alert-warning" data-ng-if="current.warning">
+  <p>This feature requires CORS - either on server or client side!
+    <a class="selectable" data-ng-click="current.warning = false"><span class="glyphicon glyphicon-remove"></span></a>
+  </p>
+</div>
+<form role="form">
+  <div class="form-group">
+    <label for="topic">URL:</label>
+    <input type="text" class="form-control" data-ng-model="current.url">
+  </div>
+  <div class="form-group">
+    <label for="topic">Story id:</label>
+    <input type="text" class="form-control" data-ng-model="current.story">
+  </div>
+  <button class="btn btn-default" data-ng-click="current.loadIssue()">Start</button>
+</form>
 ````
