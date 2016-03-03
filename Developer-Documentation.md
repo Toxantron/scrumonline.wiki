@@ -5,7 +5,7 @@ __/api.php?c=poll&m=list__
 ## SessionController
 The SessionController is responsible for the session life cycle - big suprise. It creates sessions, provides the list of active sessions and adds and removes members from it.
 
-* ***List sesssions***: __/api.php?c=session&m=list__ returns an array of session objects.
+* ***List sesssions*** : __/api.php?c=session&m=list__ returns an array of session objects.
 
 # Ticketing plugin
 On the client side the app can be extended with plugins for ticketing systems. A ticketing plugin consists of two components:
