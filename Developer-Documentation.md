@@ -40,7 +40,9 @@ Each plugin can define its UI with a partial HTML snippet that is loaded with ng
 ````html
 <div class="alert alert-warning" data-ng-if="current.warning">
   <p>This feature requires CORS - either on server or client side!
-    <a class="selectable" data-ng-click="current.warning = false"><span class="glyphicon glyphicon-remove"></span></a>
+    <a class="selectable" data-ng-click="current.warning = false">
+      <span class="glyphicon glyphicon-remove"></span>
+    </a>
   </p>
 </div>
 <form role="form">
