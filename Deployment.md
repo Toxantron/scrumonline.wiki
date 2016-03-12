@@ -9,8 +9,8 @@ The app requires a couple of packages you need to install on your system. Those 
 ## Create Database
 <pre>
 $ php bin/composer install
+$ cp src/sample-config.php src/config.php
 $ vendor/bin/doctrine orm:schema-tool:create
 $ vendor/bin/doctrine orm:generate-proxies
-$ cp src/sample-config.php src/config.php
 </pre>
 The web root should point to the src directory.
