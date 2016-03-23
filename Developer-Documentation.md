@@ -21,7 +21,7 @@ On the client side the app can be extended with plugins for ticketing systems. A
 2. HTML template
 
 ## JS model
-The plugins JS model must be an object with some standard attributes and functions. It must be added to the source array of the scrum global. The following properties and methods are mandatory, the rest is up to you. You have access to your object within the template by binding to __current.<property>__ like in any other angular application. The same applies for modules. Once you fetched the topic from the ticketing system, you must call __scrum.pc.startPoll(topic)__.
+The plugins JS model must be an object with some standard attributes and functions. It must be added to the source array of the scrum global. The following properties and methods are mandatory, the rest is up to you. You have access to your object within the template by binding to __master.current.<property>__ like in any other angular application. The same applies for modules. Once you fetched the topic from the ticketing system, you must call __this.parent.startPoll(topic)__.
 ````js
 scrum.sources.push({
   /* Standard members for each plugin */
@@ -40,9 +40,9 @@ scrum.sources.push({
   loadIssue: function() {
     this.feedback = true;
     /* Some ticketing code */
-    scrum.$http.get(url).then(function(response) {
+    this.parent.$http.get(url).then(function(response) {
       var story = response.story;
-      scrum.pc.startPoll(story.topic);
+      this.parent.startPoll(story.topic);
     });
   },  
 });
@@ -51,9 +51,9 @@ scrum.sources.push({
 ## HTML Template
 Each plugin can define its UI with a partial HTML snippet that is loaded with ngInclude when the tab is selected. The __current__ object points to your JS model. It might look like this:
 ````html
-<div class="alert alert-warning" data-ng-if="current.warning">
+<div class="alert alert-warning" data-ng-if="master.current.warning">
   <p>This feature requires CORS - either on server or client side!
-    <a class="selectable" data-ng-click="current.warning = false">
+    <a class="selectable" data-ng-click="master.current.warning = false">
       <span class="glyphicon glyphicon-remove"></span>
     </a>
   </p>
@@ -61,12 +61,12 @@ Each plugin can define its UI with a partial HTML snippet that is loaded with ng
 <form role="form">
   <div class="form-group">
     <label for="topic">URL:</label>
-    <input type="text" class="form-control" data-ng-model="current.url">
+    <input type="text" class="form-control" data-ng-model="master.current.url">
   </div>
   <div class="form-group">
     <label for="topic">Story id:</label>
-    <input type="text" class="form-control" data-ng-model="current.story">
+    <input type="text" class="form-control" data-ng-model="master.current.story">
   </div>
-  <button class="btn btn-default" data-ng-click="current.loadIssue()">Start</button>
+  <button class="btn btn-default" data-ng-click="master.current.loadIssue()">Start</button>
 </form>
 ````
